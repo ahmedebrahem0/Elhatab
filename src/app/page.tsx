@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import Footer from "@/src/components/layout/Footer";
 import NavPillMenu from "./components/nav-pill-menu";
 import {
   ArrowLeft,
@@ -20,7 +22,7 @@ const heroNavItems = [
   { href: "/products", label: "المنتجات" },
   { href: "/categories", label: "التصنيفات" },
   { href: "/wishlist", label: "المفضلة" },
-  { href: "/profile", label: "الحساب" },
+  { href: "/contact", label: "تواصل معنا" },
 ] as const;
 
 const heroSlides = [
@@ -199,11 +201,13 @@ const testimonials = [
 ];
 
 const stats = [
-  { value: "12+", label: "Static Sections جاهزة" },
-  { value: "100%", label: "هوفر وتفاعل بصري" },
-  { value: "RTL", label: "مهيأة للعربي الآن" },
-  { value: "Fast", label: "قابلة لتبديل الألوان بسرعة" },
+  { value: "Outdoor", label: "تشكيلات تناسب الحدائق والتراس" },
+  { value: "Premium", label: "خامات مختارة لراحة تدوم" },
+  { value: "Design", label: "تفاصيل تجمع الأناقة والعملية" },
+  { value: "Ready", label: "حلول جاهزة للمساحات الراقية" },
 ];
+
+const statRevealDirections = ["right", "down", "down", "left"] as const;
 
 export default function Home() {
   return (
@@ -256,7 +260,7 @@ export default function Home() {
                 <div className="flex items-center gap-3">
                   <div className="hero-brand-badge">
                     <Image
-                      src="/furniture_image/logo.jpeg"
+                      src="/furniture_image/logo-removebg-preview.png"
                       alt="EL Hatab logo"
                       fill
                       sizes="44px"
@@ -364,8 +368,13 @@ export default function Home() {
 
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="grid gap-4 md:grid-cols-4">
-          {stats.map((stat) => (
-            <article key={stat.label} className="metric-card card-lift">
+          {stats.map((stat, index) => (
+            <article
+              key={stat.label}
+              className="metric-card card-lift"
+              data-reveal={statRevealDirections[index]}
+              style={{ transitionDelay: `${index * 260}ms` } as CSSProperties}
+            >
               <p className="text-3xl font-semibold text-[var(--color-ink)]">
                 {stat.value}
               </p>
@@ -378,19 +387,18 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal="right">
           <div>
             <p className="section-kicker">Featured Categories</p>
             <h2 className="section-title">أقسام متحركة بصريًا وتخدم البيع من أول نظرة</h2>
           </div>
-          <p className="section-copy">
-            توزيع مرن يصلح الآن كعرض static، وبعدها يتحول بسهولة لـ categories
-            ديناميكية من غير تعديل جذري في الواجهة.
-          </p>
         </div>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-          <article className="feature-card card-lift group overflow-hidden rounded-[2.5rem]">
+          <article
+            className="feature-card card-lift group overflow-hidden rounded-[2.5rem]"
+            data-reveal="up"
+          >
             <div className="relative min-h-[440px]">
               <Image
                 src={categories[0].image}
@@ -416,11 +424,12 @@ export default function Home() {
             </div>
           </article>
 
-          <div className="grid gap-5">
-            {categories.slice(1).map((category) => (
+          <div className="grid gap-5" data-reveal-group>
+            {categories.slice(1).map((category, index) => (
               <article
                 key={category.title}
                 className="feature-card card-lift group overflow-hidden rounded-[2.15rem]"
+                style={{ "--reveal-step": index } as CSSProperties}
               >
                 <div className="grid min-h-[205px] gap-0 md:grid-cols-[0.9fr_1.1fr]">
                   <div className="relative min-h-[205px] overflow-hidden">
@@ -457,22 +466,22 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal="right">
           <div>
             <p className="section-kicker">Featured Products</p>
             <h2 className="section-title">بطاقات منتجات جاهزة لاستقبال الداتا الحقيقية</h2>
           </div>
-          <p className="section-copy">
-            كل card معمول لها hover واضح: تكبير للصورة، شارة، سعر، وأزرار توحي
-            بتجربة تسوق كاملة حتى وهي static.
-          </p>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {featuredProducts.map((product) => (
+        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3" data-reveal-group>
+          {featuredProducts.map((product, index) => (
             <article
               key={product.title}
               className="product-card card-lift group overflow-hidden rounded-[2rem]"
+              style={{
+                "--reveal-step": index,
+                transitionDelay: `${index * 220}ms`,
+              } as CSSProperties}
             >
               <div className="relative min-h-[320px] overflow-hidden">
                 <Image
@@ -528,7 +537,10 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <article className="editorial-banner card-lift overflow-hidden rounded-[2.6rem]">
+        <article
+          className="editorial-banner card-lift overflow-hidden rounded-[2.6rem]"
+          data-reveal="left"
+        >
           <div className="grid gap-0 lg:grid-cols-[0.95fr_1.05fr]">
             <div className="relative min-h-[320px] lg:min-h-[440px]">
               <Image
@@ -560,19 +572,18 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal="right">
           <div>
             <p className="section-kicker">Inspiration Board</p>
             <h2 className="section-title">مشاهد تساعد العميل يتخيل المساحة كاملة</h2>
           </div>
-          <p className="section-copy">
-            بدل انتظار صور المنتجات فقط، هنا بنعرض مشاهد كاملة تعطي إحساس أقوى
-            بالـ lifestyle وتملأ الصفحة بإيقاع بصري غني.
-          </p>
         </div>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[0.78fr_1.22fr]">
-          <article className="inspiration-quote card-lift rounded-[2.4rem] p-7 md:p-9">
+          <article
+            className="inspiration-quote card-lift rounded-[2.4rem] p-7 md:p-9"
+            data-reveal="left"
+          >
             <p className="text-xs font-semibold tracking-[0.24em] text-[var(--color-ink-muted)] uppercase">
               Design Note
             </p>
@@ -586,11 +597,12 @@ export default function Home() {
             </p>
           </article>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            {inspirations.map((item) => (
+          <div className="grid gap-5 md:grid-cols-3" data-reveal-group>
+            {inspirations.map((item, index) => (
               <article
                 key={item.title}
                 className="inspiration-card card-lift group overflow-hidden rounded-[2rem]"
+                style={{ "--reveal-step": index } as CSSProperties}
               >
                 <div className="relative min-h-[340px] overflow-hidden">
                   <Image
@@ -615,25 +627,22 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal="right">
           <div>
             <p className="section-kicker">Why This Layout Works</p>
             <h2 className="section-title">مزايا تبني الثقة وتكمّل الإحساس الفاخر</h2>
           </div>
-          <p className="section-copy">
-            section ثابتة الآن لكنها تعطي معنى للمشروع: جودة، خدمة، سرعة تبديل،
-            وإحساس إن كل شيء محسوب.
-          </p>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {benefits.map((benefit) => {
+        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4" data-reveal-group>
+          {benefits.map((benefit, index) => {
             const Icon = benefit.icon;
 
             return (
               <article
                 key={benefit.title}
                 className="benefit-card card-lift rounded-[2rem] p-6"
+                style={{ "--reveal-step": index } as CSSProperties}
               >
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-accent)]/12 text-[var(--color-accent-strong)]">
                   <Icon className="h-6 w-6" />
@@ -651,7 +660,10 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <article className="newsletter-panel card-lift overflow-hidden rounded-[2.7rem] px-6 py-8 md:px-10 md:py-10">
+        <article
+          className="newsletter-panel card-lift overflow-hidden rounded-[2.7rem] px-6 py-8 md:px-10 md:py-10"
+          data-reveal="up"
+        >
           <div className="grid gap-7 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
             <div>
               <p className="section-kicker text-white/68">Testimonials</p>
@@ -689,33 +701,7 @@ export default function Home() {
         </article>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pb-24">
-        <article className="footer-cta card-lift rounded-[2.8rem] px-6 py-8 md:px-10 md:py-10">
-          <div className="grid gap-7 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <p className="section-kicker">Next Step Ready</p>
-              <h2 className="mt-4 text-3xl font-semibold text-[var(--color-ink)] sm:text-4xl">
-                الصفحة جاهزة تكمل عليها باقي الـ sections أو تتحول مباشرة لربط API.
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-[var(--color-ink-soft)]">
-                البنية اللي اتعملت هنا قابلة للتوسع جدًا: best sellers، new
-                arrivals، sliders إضافية، أو ربط مباشر مع المنتجات الحقيقية أول
-                ما البيانات تبقى جاهزة.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/products" className="primary-cta">
-                اذهب للمنتجات
-                <ArrowLeft className="h-4 w-4" />
-              </Link>
-              <Link href="/categories" className="secondary-cta">
-                الأقسام
-                <MoveLeft className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </article>
-      </section>
+      <Footer />
     </main>
   );
 }

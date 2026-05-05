@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Heart, ShoppingBag, Star } from "lucide-react";
+import type { CSSProperties } from "react";
 
 import { buildMetadata } from "@/src/lib/seo/metadata";
 import { getProductBySlug, wishlistProductSlugs } from "@/src/lib/storefront-data";
@@ -23,7 +24,7 @@ export default function WishlistPage() {
   return (
     <main className="page-shell">
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="section-shell rounded-[2.5rem] p-6 md:p-8">
+        <div className="section-shell rounded-[2.5rem] p-6 md:p-8" data-reveal="right">
           <p className="section-kicker">Saved Pieces</p>
           <h1 className="mt-4 text-4xl font-semibold text-[var(--color-ink)] sm:text-5xl">
             المفضلة عندك جاهزة للمراجعة
@@ -37,7 +38,10 @@ export default function WishlistPage() {
 
         {featuredProduct ? (
           <section className="mt-8 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-            <article className="feature-card card-lift overflow-hidden rounded-[2.6rem]">
+            <article
+              className="feature-card card-lift overflow-hidden rounded-[2.6rem]"
+              data-reveal="up"
+            >
               <div className="relative min-h-[420px]">
                 <Image
                   src={featuredProduct.image}
@@ -86,7 +90,10 @@ export default function WishlistPage() {
               </div>
             </article>
 
-            <aside className="surface-card flex flex-col justify-between rounded-[2.4rem] p-6 md:p-8">
+            <aside
+              className="surface-card flex flex-col justify-between rounded-[2.4rem] p-6 md:p-8"
+              data-reveal="left"
+            >
               <div>
                 <p className="section-kicker">Wishlist Notes</p>
                 <h2 className="mt-4 text-3xl font-semibold text-[var(--color-ink)]">
@@ -127,7 +134,7 @@ export default function WishlistPage() {
         ) : null}
 
         <section className="mt-8">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal="right">
             <div>
               <p className="section-kicker">Saved Collection</p>
               <h2 className="section-title">باقي العناصر المحفوظة عندك</h2>
@@ -137,11 +144,12 @@ export default function WishlistPage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {savedProducts.map((product) => (
+          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3" data-reveal-group>
+            {savedProducts.map((product, index) => (
               <article
                 key={product.slug}
                 className="surface-card overflow-hidden rounded-[2rem]"
+                style={{ "--reveal-step": index } as CSSProperties}
               >
                 <div className="relative min-h-[260px] overflow-hidden">
                   <Image

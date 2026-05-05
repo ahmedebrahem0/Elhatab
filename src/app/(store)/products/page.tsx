@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,7 +18,7 @@ export default function ProductsPage() {
   return (
     <main className="page-shell">
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="section-shell rounded-[2.5rem] p-6 md:p-8">
+        <div className="section-shell rounded-[2.5rem] p-6 md:p-8" data-reveal="right">
           <p className="section-kicker">Product Library</p>
           <h1 className="mt-4 text-4xl font-semibold text-[var(--color-ink)] sm:text-5xl">
             تشكيلة جاهزة للعرض الآن
@@ -28,11 +29,12 @@ export default function ProductsPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {products.map((product) => (
+        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3" data-reveal-group>
+          {products.map((product, index) => (
             <article
               key={product.slug}
               className="product-card card-lift group overflow-hidden rounded-[2rem]"
+              style={{ "--reveal-step": index } as CSSProperties}
             >
               <div className="relative min-h-[320px] overflow-hidden">
                 <Image

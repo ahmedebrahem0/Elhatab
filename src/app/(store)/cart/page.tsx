@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 import { buildMetadata } from "@/src/lib/seo/metadata";
 import { cartItems, getProductBySlug } from "@/src/lib/storefront-data";
@@ -11,6 +12,7 @@ export const metadata: Metadata = buildMetadata({
     "عرض static لسلة التسوق داخل EL Hatab، جاهز للتحول لاحقًا إلى بيانات حقيقية.",
   path: "/cart",
 });
+
 
 export default function CartPage() {
   const items = cartItems
@@ -28,7 +30,7 @@ export default function CartPage() {
   return (
     <main className="page-shell">
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="section-shell rounded-[2.5rem] p-6 md:p-8">
+        <div className="section-shell rounded-[2.5rem] p-6 md:p-8" data-reveal="right">
           <p className="section-kicker">Cart Preview</p>
           <h1 className="mt-4 text-4xl font-semibold text-[var(--color-ink)] sm:text-5xl">
             سلة بسيطة وواضحة
@@ -40,11 +42,12 @@ export default function CartPage() {
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="space-y-5">
-            {items.map((item) => (
+          <div className="space-y-5" data-reveal-group>
+            {items.map((item, index) => (
               <article
                 key={item.product.slug}
                 className="surface-card grid gap-4 overflow-hidden p-4 md:grid-cols-[180px_1fr]"
+                style={{ "--reveal-step": index } as CSSProperties}
               >
                 <div className="relative min-h-[180px] overflow-hidden rounded-[1.5rem]">
                   <Image
@@ -82,7 +85,7 @@ export default function CartPage() {
             ))}
           </div>
 
-          <aside className="surface-card p-6 md:p-8">
+          <aside className="surface-card p-6 md:p-8" data-reveal="left">
             <p className="section-kicker">Summary</p>
             <h2 className="mt-4 text-3xl font-semibold text-[var(--color-ink)]">
               ملخص سريع

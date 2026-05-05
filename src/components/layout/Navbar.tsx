@@ -7,13 +7,16 @@ import { siteConfig } from "@/src/config/site";
 
 export default function Navbar() {
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8">
+    <div
+      className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8"
+      data-reveal="down"
+    >
       <div className="glass-nav rounded-full px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3">
             <div className="hero-brand-badge">
               <Image
-                src="/furniture_image/logo.jpeg"
+                src="/furniture_image/logo-removebg-preview.png"
                 alt="EL Hatab logo"
                 fill
                 sizes="44px"
