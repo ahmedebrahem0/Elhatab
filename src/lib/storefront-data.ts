@@ -183,6 +183,13 @@ export const cartItems = [
   },
 ];
 
+export const wishlistProductSlugs = [
+  "westport-sectional",
+  "porto-lounge-set",
+  "concrete-dining-table",
+  "telluride-sofa",
+] as const;
+
 export function getCategoryBySlug(slug: string) {
   return categories.find((category) => category.slug === slug);
 }

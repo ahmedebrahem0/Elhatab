@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Heart, ShoppingBag, Sparkles } from "lucide-react";
+import { Heart, ShoppingBag } from "lucide-react";
 
+import NavPillMenu from "@/src/app/components/nav-pill-menu";
 import { siteConfig } from "@/src/config/site";
 
 export default function Navbar() {
@@ -9,35 +11,45 @@ export default function Navbar() {
       <div className="glass-nav rounded-full px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent-strong)]">
-              <Sparkles className="h-5 w-5" />
+            <div className="hero-brand-badge">
+              <Image
+                src="/furniture_image/logo.jpeg"
+                alt="EL Hatab logo"
+                fill
+                sizes="44px"
+                className="object-contain p-1"
+              />
             </div>
-            <div>
-              <p className="text-sm text-[var(--color-ink-muted)]">
-                Hatab Outdoor
-              </p>
-              <p className="text-lg font-semibold tracking-[0.18em] text-[var(--color-ink)] uppercase">
-                {siteConfig.name}
-              </p>
+            <div className="relative h-12 w-[150px] sm:w-[180px]">
+              <Image
+                src="/furniture_image/shear.jpeg"
+                alt={`${siteConfig.name} wordmark`}
+                fill
+                sizes="(min-width: 640px) 180px, 150px"
+                className="object-contain object-right"
+              />
             </div>
           </Link>
 
-          <nav
-            aria-label="روابط المتجر"
-            className="hidden items-center gap-7 text-sm font-medium text-[var(--color-ink-muted)] md:flex"
-          >
-            {siteConfig.navigation.map((item) => (
-              <Link key={item.href} href={item.href} className="nav-link">
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <NavPillMenu
+            items={siteConfig.navigation}
+            ariaLabel="روابط المتجر"
+            variant="default"
+          />
 
           <div className="flex items-center gap-3">
-            <button type="button" className="icon-button" aria-label="المفضلة">
-              <Heart className="h-4 w-4" />
-            </button>
-            <Link href="/cart" className="icon-button" aria-label="السلة">
+            <Link
+              href="/wishlist"
+              className="icon-button icon-button-primary-hover"
+              aria-label="المفضلة"
+            >
+              <Heart className="h-4 w-4 " />
+            </Link>
+            <Link
+              href="/cart"
+              className="icon-button icon-button-primary-hover"
+              aria-label="السلة"
+            >
               <ShoppingBag className="h-4 w-4" />
             </Link>
             <Link href="/products" className="primary-cta hidden sm:inline-flex">

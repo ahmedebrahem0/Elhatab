@@ -15,6 +15,14 @@ import {
   Truck,
 } from "lucide-react";
 
+const heroNavItems = [
+  { href: "/", label: "الرئيسية" },
+  { href: "/products", label: "المنتجات" },
+  { href: "/categories", label: "التصنيفات" },
+  { href: "/wishlist", label: "المفضلة" },
+  { href: "/profile", label: "الحساب" },
+] as const;
+
 const heroSlides = [
   {
     id: "01",
@@ -266,22 +274,26 @@ export default function Home() {
                   </div>
                 </div>
 
-                <NavPillMenu />
+                <NavPillMenu
+                  items={heroNavItems}
+                  ariaLabel="روابط أساسية"
+                  variant="hero"
+                />
                 <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    className="icon-button icon-button-hero"
+                  <Link
+                    href="/wishlist"
+                    className="icon-button icon-button-home icon-button-primary-hover"
                     aria-label="المفضلة"
                   >
                     <Heart className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    className="icon-button icon-button-hero"
+                  </Link>
+                  <Link
+                    href="/cart"
+                    className="icon-button icon-button-home icon-button-primary-hover"
                     aria-label="السلة"
                   >
                     <ShoppingBag className="h-4 w-4" />
-                  </button>
+                  </Link>
                   <Link href="/products" className="primary-cta hidden sm:inline-flex">
                     تسوق الآن
                     <ArrowLeft className="h-4 w-4" />
@@ -292,7 +304,7 @@ export default function Home() {
 
             <div className="hero-grid flex-1">
               <div className="hero-copy-column">
-                <div className="hero-wordmark">
+                {/* <div className="hero-wordmark">
                   <Image
                     src="/furniture_image/shear.jpeg"
                     alt="شعار الحطاب"
@@ -301,12 +313,9 @@ export default function Home() {
                     className="object-contain"
                     priority
                   />
-                </div>
+                </div> */}
 
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.22em] text-white uppercase backdrop-blur-sm">
-                  <BadgeCheck className="h-4 w-4" />
-                  Full screen brand experience
-                </div>
+                
 
                 <div className="hero-copy-stack">
                   {heroSlides.map((slide, index) => (
@@ -343,7 +352,10 @@ export default function Home() {
                     <MoveLeft className="h-4 w-4" />
                   </Link>
                 </div>
-
+  <div className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.22em] text-white uppercase backdrop-blur-sm">
+                  <BadgeCheck className="h-4 w-4" />
+                  Full screen brand experience
+                </div>
               </div>
             </div>
           </div>

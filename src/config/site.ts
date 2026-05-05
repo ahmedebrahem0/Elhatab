@@ -17,7 +17,7 @@ export const siteConfig = {
     { href: "/", label: "الرئيسية" },
     { href: "/products", label: "المنتجات" },
     { href: "/categories", label: "التصنيفات" },
-    { href: "/cart", label: "السلة" },
+    { href: "/wishlist", label: "المفضلة" },
   ],
 } as const;
 
